@@ -45,7 +45,7 @@ class ATHLCartViewModel(
                             athlTitle = athl.title,
                             athlPrice = athl.price,
                             quantity = cartItem.quantity,
-                            athlImageRes = athl.imageRes,
+                            athlImageUrl = athl.imageUrl,
                         )
                     }
                 }

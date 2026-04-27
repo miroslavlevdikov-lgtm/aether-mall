@@ -5,79 +5,83 @@
     <string name="price">£%1$.2f</string>
 
     <!-- top bar titles -->
-    <string name="top_bar_home_title">Guardian Goods</string>
-    <string name="top_bar_cart_title">Cart</string>
-    <string name="top_bar_checkout_title">Checkout</string>
-    <string name="top_bar_orders_title">My Orders</string>
-    <string name="top_bar_settings_title">Settings</string>
-    <string name="top_bar_product_details_title">Product Details</string>
+    <string name="top_bar_home_title">AetherMall</string>
+    <string name="top_bar_cart_title">Your Basket</string>
+    <string name="top_bar_checkout_title">Secure Checkout</string>
+    <string name="top_bar_orders_title">Purchase History</string>
+    <string name="top_bar_settings_title">Preferences</string>
+    <string name="top_bar_athl_details_title">Item Details</string>
+    <string name="top_bar_product_details_title">Item Details</string>
 
     <!-- bottom bar navigation item titles -->
-    <string name="bottom_bar_nav_item_home_title">Home</string>
-    <string name="bottom_bar_nav_item_cart_title">Cart</string>
+    <string name="bottom_bar_nav_item_home_title">Discover</string>
+    <string name="bottom_bar_nav_item_cart_title">Basket</string>
     <string name="bottom_bar_nav_item_orders_title">Orders</string>
-    <string name="bottom_bar_nav_item_settings_title">Settings</string>
+    <string name="bottom_bar_nav_item_settings_title">Preferences</string>
 
     <!-- onboarding screen -->
-    <string name="page_1_title">Quality You Can Trust</string>
-    <string name="page_2_title">Shop Every Category</string>
-    <string name="page_3_title">Fast UK Delivery</string>
-    <string name="page_1_description">From fresh groceries to the latest electronics — every product at Guardian Goods is hand-picked for quality and value. Shop with confidence, every time.</string>
-    <string name="page_2_description">Discover thousands of products across groceries, clothing, home essentials, health, stationery and electronics — all in one trusted place.</string>
-    <string name="page_3_description">Order before noon for next-day delivery across the UK. Free delivery on all orders, no minimum spend required.</string>
-    <string name="next_button_title">Next</string>
-    <string name="start_button_title">Start Shopping</string>
+    <string name="page_1_title">Curate Your Lifestyle</string>
+    <string name="page_2_title">Five Distinct Worlds</string>
+    <string name="page_3_title">Honest Pricing, Always</string>
+    <string name="page_4_title">Arrives Beautifully</string>
+    <string name="page_1_description">AetherMall gathers premium products across fashion, tech, food, and wellness — hand-selected by curators who understand what matters to you. Discover the difference of intentional curation.</string>
+    <string name="page_2_description">Explore Pantry, Tech, Fashion, Living and Wellness — each a carefully considered collection of its own. Every category stocked with items worthy of your attention and your home.</string>
+    <string name="page_3_description">The price you see is the price you pay. No hidden fees, no surprise charges at checkout. Just straightforward, honest value for products that last.</string>
+    <string name="page_4_description">Your order ships within 24 hours in signature AetherMall packaging — thoughtful, minimal, and fully recyclable. Complimentary delivery on every single order, no minimum required.</string>
+    <string name="next_button_title">Continue</string>
+    <string name="start_button_title">Enter AetherMall</string>
     <string name="skip_button_title">Skip</string>
 
-    <!-- home/products screen   -->
-    <string name="products_state_empty_primary_text">No products available</string>
+    <!-- home/products screen -->
+    <string name="athls_state_empty_primary_text">Nothing available right now</string>
+    <string name="products_state_empty_primary_text">Nothing available right now</string>
 
-    <!-- product details screen   -->
-    <string name="product_details_state_empty_primary_text">No information available for this product</string>
-    <string name="product_image_description">Product image</string>
-    <string name="button_add_to_cart_label">Add to Cart</string>
+    <!-- product details screen -->
+    <string name="athl_details_state_empty_primary_text">Details unavailable for this item</string>
+    <string name="product_details_state_empty_primary_text">Details unavailable for this item</string>
+    <string name="athl_image_description">Product photograph</string>
+    <string name="product_image_description">Product photograph</string>
+    <string name="button_add_to_cart_label">Add to Basket</string>
 
     <!-- cart screen -->
-    <string name="cart_state_empty_primary_text">Your cart is empty</string>
-    <string name="button_place_order_label">Place Order • £%1$.2f</string>
+    <string name="cart_state_empty_primary_text">Your basket is empty — start exploring</string>
+    <string name="button_place_order_label">Proceed to Checkout • £%1$.2f</string>
     <string name="increase_quantity_icon_description">Increase quantity</string>
     <string name="decrease_quantity_icon_description">Decrease quantity</string>
     <string name="delete_item_icon_description">Remove item</string>
 
     <!-- orders screen -->
-    <string name="orders_state_empty_primary_text">No orders yet — start shopping!</string>
+    <string name="orders_state_empty_primary_text">No orders yet — begin your first purchase</string>
     <string name="order_number">Order #%1$s</string>
-    <string name="order_customer">Customer: %1$s %2$s</string>
+    <string name="order_customer">Placed by: %1$s %2$s</string>
 
     <!-- checkout screen -->
-    <string name="checkout_text_field_first_name">First Name</string>
-    <string name="checkout_text_field_last_name">Last Name</string>
+    <string name="checkout_text_field_first_name">Given Name</string>
+    <string name="checkout_text_field_last_name">Family Name</string>
     <string name="checkout_text_field_email">Email Address</string>
-    <string name="button_confirm_order_label">Confirm Order</string>
+    <string name="button_confirm_order_label">Confirm &amp; Place Order</string>
 
     <!-- checkout dialog -->
-    <string name="checkout_dialog_title">Order Confirmed!</string>
-    <string name="checkout_dialog_order_number">Order number: #%1$s</string>
-    <string name="checkout_dialog_processing_message">Thank you for shopping with Guardian Goods. Your order will be dispatched within 24 hours.</string>
+    <string name="checkout_dialog_title">Order Placed Successfully</string>
+    <string name="checkout_dialog_order_number">Reference: #%1$s</string>
+    <string name="checkout_dialog_processing_message">Thank you for choosing AetherMall. Your order will be carefully packed and dispatched within 24 hours.</string>
 
     <!-- settings screen -->
-    <string name="settings_screen_company_label">Company</string>
-    <string name="settings_screen_version_label">Version</string>
-    <string name="settings_screen_customer_support_label">Customer Support</string>
-    <string name="company_name">GUARDIAN SELLS LTD</string>
+    <string name="settings_screen_company_label">Brand</string>
+    <string name="settings_screen_version_label">App Version</string>
+    <string name="company_name">AetherMall</string>
     <string name="app_version">1.0.0</string>
-    <string name="customer_support_link">https://guardiaan-sells.uk/</string>
 
     <!-- clear cart dialog -->
-    <string name="clear_cart_dialog_title">Clear cart?</string>
-    <string name="clear_card_dialog_text">Are you sure you want to remove all items from your cart?</string>
-    <string name="button_confirm_clear_cart_title">Confirm</string>
-    <string name="button_cancel_clear_cart_title">Cancel</string>
+    <string name="clear_cart_dialog_title">Empty basket?</string>
+    <string name="clear_card_dialog_text">This will remove all items from your basket. Are you sure you want to continue?</string>
+    <string name="button_confirm_clear_cart_title">Empty Basket</string>
+    <string name="button_cancel_clear_cart_title">Keep Items</string>
 
-    <string name="category_groceries">Groceries</string>
-    <string name="category_electronics">Electronics</string>
-    <string name="category_clothing">Clothing</string>
-    <string name="category_home">Home</string>
-    <string name="category_health">Health</string>
-    <string name="category_stationery">Stationery</string>
+    <!-- categories -->
+    <string name="category_groceries">Pantry</string>
+    <string name="category_electronics">Tech</string>
+    <string name="category_clothing">Fashion</string>
+    <string name="category_home">Living</string>
+    <string name="category_health">Wellness</string>
 </resources>

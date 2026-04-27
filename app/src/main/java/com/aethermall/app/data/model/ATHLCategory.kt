@@ -9,5 +9,4 @@ enum class ATHLCategory(@field:StringRes val titleRes: Int) {
     CLOTHING(R.string.category_clothing),
     HOME(R.string.category_home),
     HEALTH(R.string.category_health),
-    STATIONERY(R.string.category_stationery),
 }

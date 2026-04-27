@@ -6,11 +6,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -32,9 +31,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aethermall.app.R
 import com.aethermall.app.data.entity.ATHLOrderEntity
 import com.aethermall.app.ui.state.ATHLDataUiState
-import com.aethermall.app.ui.theme.GoldAccent
-import com.aethermall.app.ui.theme.NavyDark
-import com.aethermall.app.ui.theme.OnPrimaryLight
 import com.aethermall.app.ui.viewmodel.ATHLCheckoutViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -93,10 +89,19 @@ private fun CheckoutContent(
     onPlaceOrderButtonClick: () -> Unit,
 ) {
     Column(modifier = modifier.fillMaxSize().padding(24.dp)) {
-        Text(text = "Your Details", style = MaterialTheme.typography.titleLarge, color = NavyDark, fontWeight = FontWeight.Bold)
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(text = "Enter your information to complete your order.", style = MaterialTheme.typography.bodyMedium, color = NavyDark.copy(alpha = 0.6f))
-        Spacer(modifier = Modifier.height(28.dp))
+        Text(
+            text = "Your Details",
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            fontWeight = FontWeight.ExtraBold
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = "Complete the form below to finalise your order.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(32.dp))
 
         CheckoutTextField(
             input = customerFirstName,
@@ -105,7 +110,7 @@ private fun CheckoutContent(
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(18.dp))
         CheckoutTextField(
             input = customerLastName,
             onInputChange = onLastNameChanged,
@@ -113,7 +118,7 @@ private fun CheckoutContent(
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(18.dp))
         CheckoutTextField(
             input = customerEmail,
             onInputChange = onEmailChanged,
@@ -125,18 +130,30 @@ private fun CheckoutContent(
         )
         if (isEmailInvalid) {
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = "Please enter a valid email address", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+            Text(
+                text = "Please enter a valid email address",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.error
+            )
         }
 
         Spacer(modifier = Modifier.weight(1f))
-        Button(
+        FilledTonalButton(
             onClick = onPlaceOrderButtonClick,
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.fillMaxWidth().height(56.dp),
+            shape = RoundedCornerShape(16.dp),
             enabled = isButtonEnabled,
-            colors = ButtonDefaults.buttonColors(containerColor = NavyDark, contentColor = OnPrimaryLight, disabledContainerColor = NavyDark.copy(alpha = 0.4f), disabledContentColor = OnPrimaryLight.copy(alpha = 0.5f)),
+            colors = ButtonDefaults.filledTonalButtonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                disabledContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                disabledContentColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.5f)
+            ),
         ) {
-            Text(text = stringResource(R.string.button_confirm_order_label), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+            Text(
+                text = stringResource(R.string.button_confirm_order_label).uppercase(),
+                style = MaterialTheme.typography.labelLarge
+            )
         }
         Spacer(modifier = Modifier.height(16.dp))
     }
@@ -161,23 +178,24 @@ fun CheckoutTextField(
         label = {
             Text(
                 text = labelText,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.bodyMedium,
             )
         },
         isError = isError,
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         singleLine = true,
+        shape = RoundedCornerShape(14.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = MaterialTheme.colorScheme.surface,
             unfocusedContainerColor = MaterialTheme.colorScheme.surface,
             focusedTextColor = MaterialTheme.colorScheme.onSurface,
             unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-            focusedBorderColor = NavyDark,
+            focusedBorderColor = MaterialTheme.colorScheme.primary,
             unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-            focusedLabelColor = NavyDark,
+            focusedLabelColor = MaterialTheme.colorScheme.primary,
             unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            cursorColor = NavyDark,
+            cursorColor = MaterialTheme.colorScheme.primary,
         ),
     )
 }

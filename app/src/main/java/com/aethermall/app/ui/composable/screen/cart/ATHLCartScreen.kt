@@ -1,6 +1,5 @@
 package com.aethermall.app.ui.composable.screen.cart
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,12 +17,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material.icons.rounded.ShoppingCartCheckout
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -35,21 +35,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
 import com.aethermall.app.R
 import com.aethermall.app.ui.composable.shared.GRDSHContentWrapper
 import com.aethermall.app.ui.composable.shared.GRDSHEmptyView
 import com.aethermall.app.ui.state.ATHLCartItemUiState
 import com.aethermall.app.ui.state.ATHLDataUiState
-import com.aethermall.app.ui.theme.GoldAccent
-import com.aethermall.app.ui.theme.NavyDark
-import com.aethermall.app.ui.theme.OnPrimaryLight
 import com.aethermall.app.ui.viewmodel.ATHLCartViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -119,8 +115,8 @@ private fun CartPopulated(
         LazyColumn(
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(horizontal = 18.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             items(items) { item ->
                 CartItemCard(
@@ -131,11 +127,11 @@ private fun CartPopulated(
         }
         Column(
             modifier = Modifier
-                .background(Color.White)
-                .padding(16.dp)
+                .background(MaterialTheme.colorScheme.surface)
+                .padding(18.dp)
         ) {
-            HorizontalDivider(color = Color(0xFFE8E8E8))
-            Spacer(modifier = Modifier.height(12.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+            Spacer(modifier = Modifier.height(14.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -143,15 +139,15 @@ private fun CartPopulated(
                 Text(
                     text = "Subtotal",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = NavyDark.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = "£${String.format("%.2f", totalPrice)}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = NavyDark
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -159,16 +155,18 @@ private fun CartPopulated(
                 Text(
                     text = "Delivery",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = NavyDark.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "FREE",
+                    text = "Complimentary",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = GoldAccent,
+                    color = MaterialTheme.colorScheme.secondary,
                     fontWeight = FontWeight.SemiBold
                 )
             }
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+            Spacer(modifier = Modifier.height(14.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -176,32 +174,37 @@ private fun CartPopulated(
                 Text(
                     text = "Total",
                     style = MaterialTheme.typography.titleMedium,
-                    color = NavyDark,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "£${String.format("%.2f", totalPrice)}",
                     style = MaterialTheme.typography.titleMedium,
-                    color = NavyDark,
-                    fontWeight = FontWeight.Bold
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.ExtraBold
                 )
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(18.dp))
             Button(
                 onClick = onCompleteOrderButtonClick,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
-                shape = RoundedCornerShape(14.dp),
+                    .height(56.dp),
+                shape = RoundedCornerShape(50),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = NavyDark,
-                    contentColor = OnPrimaryLight
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
                 ),
             ) {
+                Icon(
+                    imageVector = Icons.Rounded.ShoppingCartCheckout,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = stringResource(R.string.button_place_order_label, totalPrice),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         }
@@ -214,74 +217,71 @@ private fun CartItemCard(
     onPlusClick: () -> Unit,
     onMinusClick: () -> Unit
 ) {
-    Card(
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(2.dp)
+    ElevatedCard(
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
     ) {
         Row(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier.padding(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (item.athlImageRes != null) {
-                Image(
-                    painter = painterResource(item.athlImageRes),
+            if (item.athlImageUrl != null) {
+                AsyncImage(
+                    model = item.athlImageUrl,
                     contentDescription = item.athlTitle,
                     modifier = Modifier
-                        .size(72.dp)
-                        .clip(RoundedCornerShape(8.dp)),
+                        .size(80.dp)
+                        .clip(RoundedCornerShape(14.dp)),
                     contentScale = ContentScale.Crop,
                 )
             } else {
                 Box(
                     modifier = Modifier
-                        .size(72.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFFF0F0F0))
+                        .size(80.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                 )
             }
 
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(14.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = item.athlTitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = NavyDark,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 2
                 )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
+                Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = "£${String.format("%.2f", item.athlPrice)}",
                     style = MaterialTheme.typography.titleSmall,
-                    color = GoldAccent,
+                    color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
                 )
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(10.dp))
 
             Row(verticalAlignment = Alignment.CenterVertically) {
-
                 IconButton(
                     onClick = onMinusClick,
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier.size(34.dp)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(24.dp)
+                            .size(28.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFFF0F0F0)),
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            if (item.quantity <= 1) Icons.Default.Delete else Icons.Default.Remove,
+                            if (item.quantity <= 1) Icons.Rounded.Delete else Icons.Rounded.Remove,
                             contentDescription = stringResource(R.string.decrease_quantity_icon_description),
-                            tint = NavyDark,
-                            modifier = Modifier.size(14.dp)
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(16.dp)
                         )
                     }
                 }
@@ -289,27 +289,27 @@ private fun CartItemCard(
                 Text(
                     text = "${item.quantity}",
                     style = MaterialTheme.typography.titleSmall,
-                    color = NavyDark,
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 12.dp)
+                    modifier = Modifier.padding(horizontal = 10.dp)
                 )
 
                 IconButton(
                     onClick = onPlusClick,
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier.size(34.dp)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(24.dp)
+                            .size(28.dp)
                             .clip(CircleShape)
-                            .background(NavyDark),
+                            .background(MaterialTheme.colorScheme.primary),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            Icons.Default.Add,
+                            Icons.Rounded.Add,
                             contentDescription = stringResource(R.string.increase_quantity_icon_description),
-                            tint = OnPrimaryLight,
-                            modifier = Modifier.size(14.dp)
+                            tint = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.size(16.dp)
                         )
                     }
                 }

@@ -4,7 +4,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -22,9 +22,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aethermall.app.R
-import com.aethermall.app.ui.theme.GoldAccent
-import com.aethermall.app.ui.theme.NavyDark
-import com.aethermall.app.ui.theme.OnPrimaryLight
+import com.aethermall.app.ui.theme.DeepIndigo
+import com.aethermall.app.ui.theme.IndigoMedium
+import com.aethermall.app.ui.theme.TealDark
 import com.aethermall.app.ui.viewmodel.GRDSHSplashVM
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -42,7 +42,7 @@ fun SplashScreen(
 
     LaunchedEffect(startNavigation) {
         if (startNavigation) {
-            delay(500) // Small buffer for smooth transition
+            delay(500)
             if (onboardedState) onNavigateToHomeScreen() else onNavigateToOnboarding()
         }
     }
@@ -61,54 +61,49 @@ fun SplashContent(
     val logoScale = remember { Animatable(0f) }
     val logoAlpha = remember { Animatable(0f) }
     val textAlpha = remember { Animatable(0f) }
-    val textTranslationY = remember { Animatable(40f) }
-    
-    val backgroundBrushAlpha = remember { Animatable(0f) }
+    val textTranslationY = remember { Animatable(50f) }
+    val backgroundAlpha = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) {
-        // Initial quick background fade
-        backgroundBrushAlpha.animateTo(1f, animationSpec = tween(1000))
-        
-        // Logo pops in
+        backgroundAlpha.animateTo(1f, animationSpec = tween(800))
+
         launch {
-            logoAlpha.animateTo(1f, animationSpec = tween(1000))
+            logoAlpha.animateTo(1f, animationSpec = tween(900))
         }
         launch {
-            logoScale.animateTo(1.1f, animationSpec = tween(700, easing = LinearOutSlowInEasing))
+            logoScale.animateTo(1.08f, animationSpec = tween(600, easing = LinearOutSlowInEasing))
             logoScale.animateTo(1.0f, animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy))
         }
 
-        delay(500) // Stagger for text
+        delay(450)
 
-        // Text content slides and fades
         launch {
-            textAlpha.animateTo(1f, animationSpec = tween(1200))
+            textAlpha.animateTo(1f, animationSpec = tween(1100))
         }
         launch {
-            textTranslationY.animateTo(0f, animationSpec = tween(1200, easing = EaseOutQuart))
+            textTranslationY.animateTo(0f, animationSpec = tween(1100, easing = EaseOutQuart))
         }
 
-        delay(1500) // Let the user see the full screen
+        delay(1600)
         onAnimationFinished()
     }
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(NavyDark),
+            .background(DeepIndigo),
         contentAlignment = Alignment.Center,
     ) {
-        // Animated Gradient Layer
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .alpha(backgroundBrushAlpha.value)
+                .alpha(backgroundAlpha.value)
                 .background(
                     Brush.verticalGradient(
                         listOf(
-                            NavyDark,
-                            Color(0xFF232B3B),
-                            GoldAccent.copy(alpha = 0.4f)
+                            DeepIndigo,
+                            IndigoMedium,
+                            TealDark.copy(alpha = 0.5f)
                         )
                     )
                 )
@@ -118,35 +113,31 @@ fun SplashContent(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Icon Container with soft glow
             Box(
                 modifier = Modifier
                     .scale(logoScale.value)
                     .alpha(logoAlpha.value)
-                    .size(140.dp)
-                    .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.08f)),
+                    .size(148.dp)
+                    .clip(RoundedCornerShape(32.dp))
+                    .background(Color.White.copy(alpha = 0.10f)),
                 contentAlignment = Alignment.Center,
             ) {
-                // Secondary pulse/glow layer
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(8.dp)
-                        .background(GoldAccent.copy(alpha = 0.12f), CircleShape)
+                        .padding(10.dp)
+                        .background(TealDark.copy(alpha = 0.15f), RoundedCornerShape(24.dp))
                 )
-                
                 Image(
                     painter = painterResource(R.drawable.icon),
-                    contentDescription = "Guardian Goods Logo",
-                    modifier = Modifier.size(95.dp),
+                    contentDescription = "AetherMall",
+                    modifier = Modifier.size(96.dp),
                     contentScale = ContentScale.Fit,
                 )
             }
-            
-            Spacer(modifier = Modifier.height(32.dp))
-            
-            // Textual branding with translation
+
+            Spacer(modifier = Modifier.height(36.dp))
+
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
@@ -156,20 +147,20 @@ fun SplashContent(
                     }
             ) {
                 Text(
-                    text = "Guardian Goods",
+                    text = "AetherMall",
                     style = MaterialTheme.typography.displaySmall.copy(
                         fontWeight = FontWeight.ExtraBold,
                         color = Color.White
                     )
                 )
-                
-                Spacer(modifier = Modifier.height(12.dp))
-                
+
+                Spacer(modifier = Modifier.height(10.dp))
+
                 Text(
-                    text = "Your Trusted General Store",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = OnPrimaryLight.copy(alpha = 0.7f),
-                    fontWeight = FontWeight.Medium
+                    text = "Curated essentials for modern living",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Color.White.copy(alpha = 0.65f),
+                    fontWeight = FontWeight.Normal
                 )
             }
         }
