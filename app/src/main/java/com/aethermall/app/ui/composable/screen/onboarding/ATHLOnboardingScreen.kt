@@ -37,7 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.aethermall.app.R
 import com.aethermall.app.ui.viewmodel.GRDSHOnboardingVM
 import kotlinx.coroutines.launch

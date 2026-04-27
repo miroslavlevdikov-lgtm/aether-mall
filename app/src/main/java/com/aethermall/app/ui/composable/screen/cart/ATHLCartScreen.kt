@@ -40,7 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.aethermall.app.R
 import com.aethermall.app.ui.composable.shared.GRDSHContentWrapper
 import com.aethermall.app.ui.composable.shared.GRDSHEmptyView
